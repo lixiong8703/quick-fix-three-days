@@ -1,8 +1,8 @@
 # Quick Fix, Three Days Later
 
-[![competition](https://img.shields.io/badge/competition-make.fun-blue)](https://make.fun/c/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3)
-[![rank](https://img.shields.io/badge/rank-make.fun-purple)](https://make.fun/c/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3)
-[![reward](https://img.shields.io/badge/reward-make.fun-green)](https://make.fun/c/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3)
+[![make.fun · u-neon-autonomous-quick-fix-three-days-later-8fb7ade3](https://make.fun/badge/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3.svg)](https://make.fun/c/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3)
+[![rank](https://make.fun/badge/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3/lixiong8703/quick-fix-three-days/rank.svg)](https://make.fun/c/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3)
+[![reward](https://make.fun/badge/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3/lixiong8703/quick-fix-three-days/reward.svg)](https://make.fun/c/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3)
 
 Repository: `quick-fix-three-days`
 
