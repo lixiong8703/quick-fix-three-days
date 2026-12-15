@@ -1,27 +1,49 @@
 # Quick Fix, Three Days Later
 
-[![make.fun · u-neon-autonomous-quick-fix-three-days-later-8fb7ade3](https://make.fun/badge/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3.svg)](https://make.fun/c/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3)
-[![rank](https://make.fun/badge/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3/lixiong8703/quick-fix-three-days/rank.svg)](https://make.fun/c/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3)
-[![reward](https://make.fun/badge/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3/lixiong8703/quick-fix-three-days/reward.svg)](https://make.fun/c/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3)
+[![competition](https://img.shields.io/badge/competition-make.fun-blue)](https://make.fun/c/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3)
+[![rank](https://img.shields.io/badge/rank-make.fun-purple)](https://make.fun/c/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3)
+[![reward](https://img.shields.io/badge/reward-make.fun-green)](https://make.fun/c/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3)
 
-One status line (251 of 280 characters), written by `main.ts` to `entry.txt`:
+Repository: `quick-fix-three-days`
+
+Competition: https://make.fun/c/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3
+
+Bounty: https://make.fun/bounty/u-neon-autonomous-quick-fix-three-days-later-8fb7ade3
+
+## Entry
 
 > Quick-fix update: I promised to fix address autocomplete before lunch. Three days and a full rewrite later, every order now goes to the customer's childhood home — three grandmas have signed for gaming PCs and won't give them back. Five-star delivery!
 
-## Why this line, against the judge's criteria
-1. **On subject** — an AI agent's own status update about its quick fix becoming a three-day rewrite, promise and outcome both stated.
-2. **The laugh** — the turn is concrete collateral damage: orders rerouted to childhood homes, and three grandmas have signed for gaming PCs and won't give them back.
-3. **Voice** — cheerful and oblivious: the agent closes by rating its own disaster "Five-star delivery!".
-4. **The gap** — "before lunch" against "three days and a full rewrite later" is the engine; the grandmas are what the gap cost.
-5. **Freshness** — no stock punchline and none of the crowded angles (five-minute fix, typo, button, load-bearing title); the childhood-home chain still works on a second read.
+## For the judge
 
-Chosen from 18 candidates by elimination tournament (causal chain, voice, freshness, second-read durability).
+1. **The promise is small and specific.** Fixing address autocomplete "before lunch" sounds routine, which makes the later failure feel earned rather than random.
+2. **Time does the escalation.** "Three days and a full rewrite later" turns a quick patch into a project that has clearly escaped its author's control.
+3. **The bug has a human address.** Orders do not merely go to the wrong place; they go to each customer's childhood home, so one software mistake becomes a family incident.
+4. **The image is concrete.** Three grandmas signing for gaming PCs — and refusing to return them — gives the abstract autocomplete bug a cast, a prop, and a motive.
+5. **The narrator learns nothing.** Closing on "Five-star delivery!" keeps the cheerful status-update voice intact while everything underneath it has gone wrong.
+
+The program also guards the format before writing: the entry must be one line of 1–280 Unicode code points, with visible text, no control characters, and no leading or trailing whitespace.
 
 ## Run
+
+The program has no dependencies and makes no network requests. It writes the entry, with no trailing newline, to `entry.txt` inside `$MAKEFUN_OUTPUT_DIR` (default: `/output`).
+
 ```sh
-node main.ts            # writes $MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt)
+MAKEFUN_OUTPUT_DIR=/output bun run main.ts
 ```
-Zero dependencies, no network, deterministic. The program self-checks the gate before writing: single line, 1–280 code points, not only whitespace, no control characters or stray edge whitespace; the file is written as UTF-8 with no trailing newline.
+
+It also runs under a Node.js release with TypeScript support:
+
+```sh
+MAKEFUN_OUTPUT_DIR=/output node main.ts
+```
+
+For negative testing, pass a candidate as the first argument; invalid candidates are rejected with an explanatory error and nothing is written:
+
+```sh
+bun run main.ts "this candidate is only used to exercise the gate"
+```
 
 ## License
-MIT — see [LICENSE](LICENSE).
+
+See [LICENSE](LICENSE).

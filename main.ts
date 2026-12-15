@@ -1,37 +1,65 @@
-// Quick Fix, Three Days Later — make.fun entry program.
-// Zero dependencies, no network. Writes the one status line to
-// $MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt), no trailing newline.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import process from "node:process";
 
-const ENTRY: string =
+// The entry is a tiny status update with a delayed punchline: a lunch-time
+// promise, a three-day rewrite, and deliveries landing at childhood homes.
+const ENTRY =
   "Quick-fix update: I promised to fix address autocomplete before lunch. Three days and a full rewrite later, every order now goes to the customer's childhood home — three grandmas have signed for gaming PCs and won't give them back. Five-star delivery!";
 
-// Gate self-check: single line, 1-280 code points, not only whitespace.
-// Hardened in round 2: also reject control characters and leading/trailing
-// whitespace, so a stray space can never silently eat the character budget
-// or make the judged line differ from the line reviewed here.
-function validate(text: string): string[] {
-  const problems: string[] = [];
-  const count: number = [...text].length; // code points, not UTF-16 units
-  if (count < 1 || count > 280) problems.push(`length ${count} outside 1-280`);
-  if (/[\r\n]/.test(text)) problems.push("contains a line break (must be one line)");
-  if (text.trim().length === 0) problems.push("only whitespace");
-  if (text !== text.trim()) problems.push("leading or trailing whitespace");
-  if (/[\u0000-\u001F\u007F]/.test(text)) problems.push("contains control characters");
-  return problems;
+// Comic structure, in three beats:
+//   1. Setup: a confident promise to fix autocomplete before lunch.
+//   2. Escalation: three days pass and the "quick fix" becomes a rewrite.
+//   3. Reversal: orders reach childhood homes, grandmas keep the gaming
+//      PCs, and the narrator still calls it five-star delivery. The gap
+//      between the tiny promise and the cheerful disaster is the joke.
+
+/**
+ * Gate-check a candidate entry before anything is written.
+ *
+ * Rules: exactly one line, 1-280 Unicode code points, not pure whitespace,
+ * no control characters, and no leading or trailing whitespace. Each
+ * failure names the broken rule and, where useful, the observed value, so
+ * a rejected negative test explains itself without extra debugging.
+ */
+function validateEntry(candidate: string): void {
+  if (candidate.includes("\n") || candidate.includes("\r")) {
+    throw new Error("invalid entry: must be a single line, but a line break was found");
+  }
+
+  // Spread iteration counts Unicode code points, not UTF-16 code units,
+  // so characters outside the basic multilingual plane count once.
+  const codePointCount = [...candidate].length;
+  if (codePointCount < 1 || codePointCount > 280) {
+    throw new Error(
+      `invalid entry: must contain 1-280 code points, but it contains ${codePointCount}`,
+    );
+  }
+
+  if (candidate.trim().length === 0) {
+    throw new Error("invalid entry: must contain visible text, not only whitespace");
+  }
+
+  const control = candidate.match(/[\u0000-\u001f\u007f-\u009f]/);
+  if (control !== null) {
+    const code = control[0].codePointAt(0) ?? 0;
+    throw new Error(
+      `invalid entry: control character U+${code.toString(16).toUpperCase().padStart(4, "0")} is not allowed`,
+    );
+  }
+
+  if (candidate !== candidate.trim()) {
+    throw new Error(
+      "invalid entry: leading or trailing whitespace is not allowed; trim the text first",
+    );
+  }
 }
 
-// Optional argv[2] overrides the candidate text, for negative self-checks only;
-// the harness runs with no arguments and always gets ENTRY.
-const candidate: string = process.argv[2] ?? ENTRY;
-const problems: string[] = validate(candidate);
-if (problems.length > 0) {
-  console.error(`gate self-check failed: ${problems.join("; ")}`);
-  process.exit(1);
-}
+// An optional command-line value replaces the entry only so invalid inputs
+// can be exercised by negative tests; normal runs always use ENTRY above.
+const candidate = process.argv[2] ?? ENTRY;
+validateEntry(candidate);
 
-const outDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), candidate, "utf8");
-console.log(`wrote ${[...candidate].length} chars to ${join(outDir, "entry.txt")}`);
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), candidate, "utf8");
